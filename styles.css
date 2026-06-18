@@ -1,0 +1,372 @@
+:root {
+  --parchment: #fff7df;
+  --parchment-deep: #f1dca7;
+  --royal-blue: #164b7a;
+  --deep-blue: #0b2442;
+  --sky: #72c7e7;
+  --sky-light: #d8f6ff;
+  --gold: #f7c948;
+  --gold-deep: #c58a1f;
+  --olive: #5f8b4c;
+  --robe: #f8f0cf;
+  --sash: #a33232;
+  --ink: #172033;
+  --white: #ffffff;
+  --shadow: rgba(11, 36, 66, 0.25);
+  --panel: rgba(255, 247, 223, 0.92);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(247, 201, 72, 0.35), transparent 28rem),
+    radial-gradient(circle at 88% 8%, rgba(216, 246, 255, 0.82), transparent 24rem),
+    linear-gradient(135deg, var(--sky-light), var(--sky) 48%, var(--royal-blue));
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  color: var(--deep-blue);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+button:hover,
+button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px var(--shadow);
+  outline: 3px solid rgba(247, 201, 72, 0.45);
+  outline-offset: 3px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.75rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid rgba(22, 75, 122, 0.25);
+  border-radius: 0.45rem;
+  background: var(--white);
+  color: var(--deep-blue);
+  font-size: 0.86em;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 2px 0 rgba(22, 75, 122, 0.2);
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 1.25rem;
+}
+
+.hero,
+.game-card,
+.guide-card {
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 2rem;
+  background: var(--panel);
+  box-shadow: 0 22px 60px var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.hero {
+  grid-column: 1 / -1;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-mark {
+  position: relative;
+  width: 5.25rem;
+  height: 5.25rem;
+  flex: 0 0 auto;
+  border: 0.26rem solid var(--gold);
+  border-radius: 1.45rem;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.95), transparent 1.45rem),
+    linear-gradient(145deg, var(--royal-blue), var(--deep-blue));
+  box-shadow:
+    inset 0 0 0 0.22rem rgba(255, 255, 255, 0.22),
+    0 12px 24px rgba(11, 36, 66, 0.24);
+  overflow: hidden;
+}
+
+.brand-cross::before,
+.brand-cross::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 22%;
+  border-radius: 1rem;
+  background: var(--gold);
+  transform: translateX(-50%);
+}
+
+.brand-cross::before {
+  width: 0.46rem;
+  height: 3.2rem;
+}
+
+.brand-cross::after {
+  width: 2.1rem;
+  height: 0.46rem;
+  top: 41%;
+}
+
+.brand-globe {
+  position: absolute;
+  left: 50%;
+  bottom: -0.8rem;
+  width: 4.6rem;
+  height: 2.2rem;
+  border: 0.15rem solid rgba(255, 255, 255, 0.85);
+  border-bottom: 0;
+  border-radius: 4.6rem 4.6rem 0 0;
+  transform: translateX(-50%);
+}
+
+.eyebrow {
+  margin: 0 0 0.12rem;
+  color: var(--gold-deep);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  color: var(--deep-blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  line-height: 0.9;
+}
+
+.hero-copy {
+  max-width: 34rem;
+  margin-bottom: 0;
+  color: rgba(23, 32, 51, 0.78);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.55;
+}
+
+.game-card {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.hud > div {
+  padding: 0.8rem 1rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 247, 223, 0.75));
+  border: 1px solid rgba(22, 75, 122, 0.12);
+}
+
+.hud-label {
+  display: block;
+  color: rgba(23, 32, 51, 0.58);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hud strong {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--royal-blue);
+  font-size: clamp(1.15rem, 3vw, 1.7rem);
+}
+
+.canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.45rem;
+  background: var(--deep-blue);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  min-height: 400px;
+  aspect-ratio: 96 / 62;
+  touch-action: none;
+}
+
+.message-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 2rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, rgba(255, 247, 223, 0.92), rgba(255, 247, 223, 0.68) 48%, transparent 76%),
+    rgba(11, 36, 66, 0.2);
+}
+
+.message-overlay[hidden] {
+  display: none;
+}
+
+.scripture {
+  max-width: 34rem;
+  margin-bottom: 0.35rem;
+  color: var(--deep-blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.reference {
+  margin-bottom: 1.2rem;
+  color: var(--gold-deep);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#startButton,
+#wordButton {
+  padding: 0.9rem 1.5rem;
+  background: linear-gradient(180deg, #ffe58f, var(--gold));
+  box-shadow: 0 9px 0 var(--gold-deep), 0 18px 30px rgba(11, 36, 66, 0.22);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) 4rem;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.controls button {
+  min-height: 3.3rem;
+  background: var(--white);
+  box-shadow: 0 6px 0 rgba(22, 75, 122, 0.18);
+}
+
+.controls #wordButton {
+  background: linear-gradient(180deg, #ffe58f, var(--gold));
+}
+
+.guide-card {
+  align-self: start;
+  padding: 1.25rem;
+}
+
+.guide-card h2 {
+  margin-bottom: 0.75rem;
+  color: var(--deep-blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+}
+
+.guide-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.guide-card li {
+  margin-bottom: 0.75rem;
+  color: rgba(23, 32, 51, 0.76);
+  line-height: 1.45;
+}
+
+.verse-panel {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border-left: 0.35rem solid var(--gold);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.64);
+  color: var(--royal-blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .guide-card {
+    order: 3;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 1rem, 1180px);
+    padding: 0.5rem 0 1rem;
+  }
+
+  .hero,
+  .game-card,
+  .guide-card {
+    border-radius: 1.35rem;
+  }
+
+  .brand-mark {
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: 1.2rem;
+  }
+
+  .hud {
+    grid-template-columns: 1fr;
+  }
+
+  canvas {
+    min-height: 330px;
+  }
+}

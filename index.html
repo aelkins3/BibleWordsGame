@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bible Words</title>
+    <meta
+      name="description"
+      content="Bible Words is a peaceful browser game where Jesus spreads Gospel words around the globe."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-cross"></span>
+            <span class="brand-globe"></span>
+          </div>
+          <div>
+            <p class="eyebrow">Bible-based arcade devotion</p>
+            <h1>Bible Words</h1>
+          </div>
+        </div>
+        <p class="hero-copy">
+          Guide Jesus around the world and release Gospel words of love, grace, peace,
+          hope, truth, and light to every region.
+        </p>
+      </header>
+
+      <section class="game-card" aria-label="Bible Words game">
+        <div class="hud" aria-live="polite">
+          <div>
+            <span class="hud-label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span class="hud-label">Reached</span>
+            <strong id="progress">0 / 6</strong>
+          </div>
+          <div>
+            <span class="hud-label">Current word</span>
+            <strong id="currentWord">Grace</strong>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas
+            id="gameCanvas"
+            width="960"
+            height="620"
+            aria-label="Game canvas showing Jesus spreading Gospel words across a globe"
+          ></canvas>
+          <div id="messageOverlay" class="message-overlay">
+            <p class="scripture">"Go into all the world and proclaim the gospel."</p>
+            <p class="reference">Mark 16:15</p>
+            <button id="startButton" type="button">Start spreading words</button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="leftButton" type="button" aria-label="Move counterclockwise">&lt;</button>
+          <button id="wordButton" type="button">Send word</button>
+          <button id="rightButton" type="button" aria-label="Move clockwise">&gt;</button>
+        </div>
+      </section>
+
+      <aside class="guide-card">
+        <h2>How to play</h2>
+        <ul>
+          <li>Use <kbd>Left</kbd>/<kbd>Right</kbd> or <kbd>A</kbd>/<kbd>D</kbd> to circle the globe.</li>
+          <li>Press <kbd>Space</kbd>, <kbd>Enter</kbd>, or tap "Send word" to release a Gospel word.</li>
+          <li>Line up with glowing regions to share words worldwide.</li>
+          <li>Reach all six regions to complete the mission.</li>
+        </ul>
+        <p id="versePanel" class="verse-panel">
+          Each reached region reveals an encouraging Bible verse.
+        </p>
+      </aside>
+    </main>
+
+    <script src="src/game.js"></script>
+  </body>
+</html>
